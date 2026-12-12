@@ -1,12 +1,17 @@
+import pathlib
+import sys
 import matplotlib.pyplot as plt
 
-img = plt.imread("mcss.png")
+# Aufruf: python tools/create_track.py <streckenbild.png>
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+img = plt.imread(sys.argv[1] if len(sys.argv) > 1 else "mcss.png")
 plt.imshow(img)
 
 points = plt.ginput(n=-1, timeout=0)  # klick dich entlang der Strecke
 plt.close()
 
-with open("track_points.txt", "w") as f:
+with open(ROOT / "track_points.txt", "w") as f:
     for point in points:
         f.write(f"{point[0]},{point[1]}\n")
 

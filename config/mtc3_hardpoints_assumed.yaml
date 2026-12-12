@@ -1,0 +1,51 @@
+# Mugen MTC3 - ANGENOMMENE Hardpoints (keine Messung, keine Herstellerdaten verfügbar)
+#
+# Ersetzen durch eigene Messung (Messschieber / Höhenmessgerät auf dem Setupbrett).
+# Koordinaten in mm, linke Fahrzeugseite:
+#   x = nach vorne, relativ zur jeweiligen Achsmitte (Radmitte)
+#   y = nach links, 0 = Fahrzeugmitte
+#   z = nach oben, 0 = Boden
+# Gelten bei der Konstruktionsbodenfreiheit 'design_ride_height_mm'.
+#
+# Punkte:
+#   LFI / LRI   unterer Querlenker, innere Schwenkachse (vorne / hinten)
+#   LOF / LOR   äußerer Querlenkerstift (C-Hub bzw. Achsschenkelträger), vorne / hinten
+#               alternativ 'LO' = Kugelgelenk (klassischer Dreieckslenker)
+#   UI          Sturzstange innen (Dämpferbrücke)  -> Einzellenker
+#               alternativ 'UFI' + 'URI' = oberer Dreieckslenker
+#   UO          Sturzstange außen
+#   KPL / KPU   Lenkachse (Kingpin) unten / oben, nur Vorderachse
+#   TRI / TO    Spurstange innen / außen
+#   WC          Radmitte
+#   SHU / SHL   Dämpfer oben (Turm) / unten (auf dem unteren Querlenker)
+#
+# Die Werte sind so gewählt, dass typische 1/10-Tourenwagen-Kennwerte herauskommen
+# (Rollzentrum vorne ca. 8 mm, hinten ca. 12 mm, Spurweite Radmitte 166 mm).
+
+design_ride_height_mm: 5.5
+
+front:
+  LFI: [ 13.0, 26.0, 11.5]
+  LRI: [-13.0, 26.0, 11.5]
+  LOF: [  8.0, 68.0,  8.4]
+  LOR: [ -8.0, 68.0,  8.4]
+  UI:  [  2.0, 24.0, 36.4]
+  UO:  [  2.0, 64.0, 37.0]
+  KPL: [  0.0, 72.0, 12.0]
+  KPU: [  0.0, 69.5, 33.0]
+  TRI: [-16.0, 28.0, 19.0]
+  TO:  [-14.0, 72.0, 17.0]
+  WC:  [  0.0, 83.0, 31.5]
+  SHU: [  0.0, 42.0, 60.0]
+  SHL: [  3.0, 58.0, 10.0]
+
+rear:
+  LFI: [ 13.0, 26.0, 13.0]
+  LRI: [-13.0, 26.0, 13.0]
+  LOF: [  8.0, 68.0,  7.8]
+  LOR: [ -8.0, 68.0,  7.8]
+  UI:  [ -2.0, 22.0, 38.5]
+  UO:  [ -2.0, 64.0, 38.0]
+  WC:  [  0.0, 83.0, 31.5]
+  SHU: [  0.0, 42.0, 60.0]
+  SHL: [ -3.0, 58.0, 10.0]

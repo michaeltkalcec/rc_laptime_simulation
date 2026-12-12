@@ -1,0 +1,71 @@
+name: MTC3 Baseline (Annahmen)
+
+vehicle:
+  mass_kg: 1.45                     # mit 6300 mAh, ca. 100 g über Mindestgewicht
+  weight_front: 0.49                # Anteil Vorderachse
+  cg_height_mm: 24.0                # ANNAHME
+  wheelbase_mm: 257.0
+  chassis_torsion_Nmm_per_deg: 50.0 # ANNAHME, Chassis + Topdeck als Torsionsfeder zwischen VA/HA
+
+suspension:
+  hardpoints_file: mtc3_hardpoints_assumed.yaml
+  front:
+    spring_N_per_mm: 0.55           # Feder am Dämpfer
+    arb_N_per_mm: 0.10              # Stabi als äquivalente Radrate im Wanken (pro Rad)
+    ride_height_mm: 5.5
+    camber_deg: -1.5                # bei Bodenfreiheit gemessen, wie auf dem Setupbrett
+    toe_deg: 0.0                    # + = Vorspur
+    shim_lower_inner_mm: 0.0        # Rollzentrum-Shim unter den inneren Querlenkerlagern
+    shim_upper_inner_mm: 0.0        # Shim unter dem inneren Sturzstangen-Kugelkopf
+    shim_upper_outer_mm: 0.0        # Shim unter dem äußeren Sturzstangen-Kugelkopf (C-Hub)
+    shim_tierod_mm: 0.0             # Bump-Steer-Shim Spurstange innen
+  rear:
+    spring_N_per_mm: 0.55
+    arb_N_per_mm: 0.06
+    ride_height_mm: 5.5
+    camber_deg: -1.5
+    toe_deg: 2.5
+    shim_lower_inner_mm: 0.0
+    shim_upper_inner_mm: 0.0
+    shim_upper_outer_mm: 0.0
+
+tire:
+  radius_mm: 31.5
+  mu0: 2.50                         # kalibriert auf ca. 16,4 s bei 8,0 V (MCSS 6h 2026); enthält auch Ideallinie vs. Mittellinie
+  Fz0_N: 3.5                        # Nennradlast
+  p_load: 0.0                       # Lastabhängigkeit: <0 degressiv, 0 linear, >0 progressiv
+  camber_opt_deg: 1.0               # optimale Neigung zur Kurveninnenseite
+  camber_sens_per_deg2: 0.01        # Grip-Verlust pro deg² Abweichung vom Optimum
+  mu_x_ratio: 0.95
+  c_alpha_per_rad: 35.0             # Schräglaufsteifigkeit / Radlast -> Peak bei ca. 7°
+  p_ky: 0.0
+  C_shape: 1.5
+  E_curv: 0.3
+  front_mu_scale: 1.0               # z. B. andere Mischung / Haftmittel vorne
+  rear_mu_scale: 1.0
+
+powertrain:
+  Kv: 2600.0                        # Hobbywing 21.5T
+  R_motor_ohm: 0.0551
+  R_esc_ohm: 0.03
+  R_wiring_ohm: 0.02
+  R_fit_ohm: 0.40                   # Kalibrierterm aus der Motormessung
+  I_max_A: 50.0
+  gear_ratio: 4.5
+  eta_drivetrain: 0.85
+  CdA_m2: 0.01
+  rho: 1.2
+  crr: 0.03
+  brake_backemf_factor: 0.5
+
+battery:
+  capacity_mAh: 6300
+  voltage_V: 8.0                    # Leerlaufspannung, für die die Runde gerechnet wird
+  duty: 1.0                         # Leistungslimit am Regler (PWM)
+  R_int_ohm_at_6300: 0.006
+
+track:
+  file: track_points.txt
+  px_per_m: 12.915443745632423
+  smoothing: 6.0
+  n_points: 1000
